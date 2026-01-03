@@ -1,0 +1,91 @@
+{% extends "layout.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-grid">
+    <!-- Pantry Panel (Glass Style) -->
+    <div class="pantry-panel">
+        <h1 class="pantry-title">Hello, {{ username }}!</h1>
+        <p class="pantry-subtitle">Add the ingredients you have on hand.</p>
+
+        <!-- Language Selector -->
+        <div class="language-select-wrapper">
+            <label for="language-select" class="language-label">Recipe Language:</label>
+            <select id="language-select" class="language-select">
+                {% set lang = session.get('last_language', 'en') %}
+                <option value="en" {% if lang == 'en' %}selected{% endif %}>English</option>
+                <option value="hi" {% if lang == 'hi' %}selected{% endif %}>Hindi</option>
+                <option value="ta" {% if lang == 'ta' %}selected{% endif %}>Tamil</option>
+                <option value="kn" {% if lang == 'kn' %}selected{% endif %}>ಕನ್ನಡ (Kannada)</option>
+            </select>
+        </div>
+
+        <div class="ingredient-input-wrapper">
+            <input type="text" id="ingredient-input" class="ingredient-input" placeholder="e.g., chicken, eggs, tomatoes..." autocomplete="off">
+            <button id="add-ingredient-btn" class="btn-add" title="Add Ingredient"><i class="fa-solid fa-plus"></i></button>
+        </div>
+
+        <div id="ingredients-list-container">
+            {% if ingredients %}
+                {% for ingredient in ingredients %}
+                <div class="ingredient-tag">
+                    <span>{{ ingredient }}</span>
+                    <button class="remove-ingredient-btn" data-ingredient="{{ ingredient | e }}" title="Remove {{ ingredient }}">&times;</button>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="empty-list-text">Your pantry is empty!</p>
+            {% endif %}
+        </div>
+
+        <button id="generate-btn" class="btn btn-primary btn-large btn-generate">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Recipe
+        </button>
+
+        <a href="{{ url_for('main.logout') }}" class="btn-logout">
+            <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </a>
+    </div>
+
+    <!-- Recipe Panel (Glass Style) -->
+    <div class="recipe-panel">
+        <div id="recipe-output">
+            {% if last_recipe %}
+            <div id="recipe-content-wrapper">
+                <div class="recipe-card-content" data-markdown-content="{{ last_recipe | e }}"></div>
+                <div class="recipe-card-footer">
+                    <button id="save-favorite-btn" class="btn btn-primary"><i class="fa-solid fa-bookmark"></i> Save to Favorites</button>
+                    <button id="read-recipe-btn" class="btn btn-secondary"><i class="fa-solid fa-volume-high"></i> Read Aloud</button>
+                </div>
+                <input type="hidden" id="recipe-title-from-session" value="{{ last_recipe_title | e }}">
+                <input type="hidden" id="recipe-markdown-from-session" value="{{ last_recipe | e }}">
+            </div>
+            <div class="recipe-placeholder hidden">
+                 <div class="placeholder-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                 <h2>Your culinary masterpiece awaits...</h2>
+                 <p>Add ingredients to your pantry and click "Generate" to let the AI chef work its magic.</p>
+            </div>
+            {% else %}
+            <div class="recipe-placeholder">
+                <div class="placeholder-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                <h2>Your culinary masterpiece awaits...</h2>
+                <p>Add ingredients to your pantry and click "Generate" to let the AI chef work its magic.</p>
+            </div>
+            {% endif %}
+
+            <div id="loading-animation" class="hidden">
+                <div class="pan-loader">
+                    <div class="loader"></div>
+                    <div class="pan-container">
+                        <div class="pan"></div>
+                        <div class="handle"></div>
+                    </div>
+                    <div class="shadow"></div>
+                </div>
+                <p class="loading-text">Simmering up a new recipe...</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

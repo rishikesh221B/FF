@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+
+{% block title %}Welcome - Fork & Formula{% endblock %} {# Removed _() #}
+
+{% block content %}
+<div class="hero-section">
+    <div class="hero-content">
+        <h1 class="hero-title">Don't just stare at your fridge.</h1> {# Removed _() #}
+        <h1 class="hero-title-sub">Create something <span class="highlight-text">extraordinary</span>.</h1> {# Removed _() #}
+        <p class="hero-subtitle">Fork & Formula is your personal AI chef, turning random ingredients into culinary masterpieces. Reduce waste, save money, and never ask "what's for dinner?" again.</p> {# Removed _() #}
+        <div class="hero-buttons">
+            <a href="{{ url_for('main.register') }}" class="btn btn-primary btn-large">
+                Start Cooking Now <i class="fa-solid fa-arrow-right"></i> {# Removed _() #}
+            </a>
+            <a href="{{ url_for('main.login') }}" class="btn btn-secondary btn-large">
+                I have an account {# Removed _() #}
+            </a>
+        </div>
+    </div>
+    <div class="hero-image-showcase">
+        <div class="hero-card card-1">
+            <i class="fa-solid fa-carrot"></i> + <i class="fa-solid fa-egg"></i> + <i class="fa-solid fa-cheese"></i>
+            <p>Carrot & Cheese Soufflé</p>
+        </div>
+        <div class="hero-card card-2">
+            <i class="fa-solid fa-bread-slice"></i> + <i class="fa-solid fa-apple-whole"></i>
+            <p>Spiced Apple French Toast</p>
+        </div>
+        <div class="hero-card card-3">
+            <i class="fa-solid fa-drumstick-bite"></i> + <i class="fa-solid fa-lemon"></i> + <i class="fa-solid fa-pepper-hot"></i>
+            <p>Chili-Lemon Chicken Skewers</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

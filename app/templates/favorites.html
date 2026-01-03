@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block title %}My Favorite Recipes{% endblock %} {# Removed _() #}
+
+{% block content %}
+<div class="container">
+    <h1 class="page-title"><i class="fa-solid fa-book-bookmark"></i> My Favorite Recipes</h1> {# Removed _() #}
+    <p class="page-subtitle">Your personal cookbook of AI-generated creations.</p> {# Removed _() #}
+
+    <div class="favorites-grid">
+        {% if recipes %}
+            {% for recipe in recipes %}
+            <div class="recipe-card">
+                <div class="recipe-card-content">
+                    <h2 class="recipe-title">{{ recipe.title }}</h2> {# Title is from DB #}
+                    <div class="recipe-body" data-markdown-content="{{ recipe.content | e }}">
+                        </div>
+                </div>
+                <div class="recipe-card-footer">
+                    <button class="btn btn-danger delete-favorite-btn" data-recipe-id="{{ recipe.id }}">
+                        <i class="fa-solid fa-trash"></i> Delete {# Removed _() #}
+                    </button>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="recipe-placeholder" style="width: 100%; grid-column: 1 / -1; min-height: 300px;">
+                <div class="placeholder-icon"><i class="fa-solid fa-box-open"></i></div>
+                <h2>Your cookbook is empty!</h2> {# Removed _() #}
+                <p>When you generate a recipe you love, save it to find it here later.</p> {# Removed _() #}
+            </div>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"> {# Removed get_locale #}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Fork & Formula{% endblock %}</title> {# Removed _() #}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="page-background"></div>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="{{ url_for('main.index') }}" class="navbar-brand">
+                <i class="fa-solid fa-utensils"></i>
+                <span>Fork & Formula</span> {# Removed _() #}
+            </a>
+            <ul class="navbar-nav">
+                {% if current_user.is_authenticated %}
+                    <li><a href="{{ url_for('main.dashboard') }}" class="nav-link"><i class="fa-solid fa-kitchen-set"></i> Dashboard</a></li> {# Removed _() #}
+                    <li><a href="{{ url_for('main.favorites') }}" class="nav-link"><i class="fa-solid fa-book-bookmark"></i> Favorites</a></li> {# Removed _() #}
+                    <li><a href="{{ url_for('main.logout') }}" class="nav-link"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a></li> {# Removed _() #}
+                {% else %}
+                    <li><a href="{{ url_for('main.login') }}" class="nav-link">Login</a></li> {# Removed _() #}
+                    <li><a href="{{ url_for('main.register') }}" class="btn btn-primary">Get Started</a></li> {# Removed _() #}
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        {# Flash messages are handled by Python, _() was removed there #}
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="flash-message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
